@@ -2,11 +2,11 @@
 
 ## Status
 
-Scaffold only. The package layout, data model, CLI and module contracts are in
-place. The pipeline currently exits with code 2 and a "not implemented" message.
-Next: parsers, dedupe, FX, FIFO, writers, tests, then commit `output/`.
+Parsers for broker A, B and C are implemented and covered by tests. The
+pipeline still stops after loading trades: duplicate detection, FX, FIFO and
+the writers are next, then commit `output/`.
 
-Time spent so far: ~30 minutes of the 3 hour budget.
+Time spent so far: ~1 hour of the 3 hour budget.
 
 ## Assumptions forced by the data
 
@@ -41,10 +41,9 @@ Time spent so far: ~30 minutes of the 3 hour budget.
 
 ## Next steps
 
-1. Implement the three parsers and a shared number/date helper.
-2. Add duplicate detection and anomaly ordering.
-3. Implement the Frankfurter range request with a local cache.
-4. Implement FIFO and per-ticker aggregation.
-5. Write the three CSV files with the required rounding.
-6. Add parsing and FIFO tests, run on `data/`, inspect `output/`.
-7. Update README/NOTES and commit the generated outputs.
+1. Add duplicate detection and anomaly ordering.
+2. Implement the Frankfurter range request with a local cache.
+3. Implement FIFO and per-ticker aggregation.
+4. Write the three CSV files with the required rounding.
+5. Add FIFO tests, run on `data/`, inspect `output/`.
+6. Update README/NOTES and commit the generated outputs.
