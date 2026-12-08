@@ -2,11 +2,14 @@
 
 ## Status
 
-Parsers for broker A, B and C are implemented and covered by tests. The
-pipeline still stops after loading trades: duplicate detection, FX, FIFO and
-the writers are next, then commit `output/`.
+Complete: all three parsers, duplicate detection, Frankfurter FX with a local
+cache, FIFO P&L and the three CSV writers are implemented. The outputs are
+generated from `data/` and committed.
 
-Time spent so far: ~1 hour of the 3 hour budget.
+Run result: 159 ledger rows, 10 tickers, 14 anomalies (7 invalid rows,
+6 duplicates, 1 sell larger than holdings).
+
+Time spent so far: ~2 hours of the 3 hour budget.
 
 ## Assumptions forced by the data
 
@@ -29,21 +32,28 @@ Time spent so far: ~1 hour of the 3 hour budget.
   minus sold.
 - Processing order for duplicates is A, then B, then C, each in document order.
 
-## Remaining ambiguities
+## Decisions where the spec was open
 
-- `anomalies.csv` has no specified sort order. Plan: `source_file`, then
-  `source_row`.
-- JSON `raw` is the fill serialized as JSON, not the parent order.
+- `anomalies.csv` has no specified sort order; it is sorted by `source_file`,
+  then `source_row`, then reason.
+- JSON `raw` is the fill serialized as compact JSON, not the parent order.
 - Missing quantity/price is treated as `unparseable_number`; present values
   `<= 0` get the corresponding `non_positive_*` reason.
-- Rounding mode is not specified. Plan: `ROUND_HALF_UP` at write time.
+- Rounding mode is `ROUND_HALF_UP`, applied only in the writer.
+- `price_usd` and `fee_usd` are computed from the full-precision FX rate, then
+  rounded independently. Recomputing them from the six-decimal `fx_rate`
+  column can therefore differ in the last displayed digit.
+- Likewise P&L uses unrounded prices and fees. Recomputing P&L from the
+  rounded ledger columns can occasionally differ by one cent.
 - FX cache location: `.fx-cache.json` in the working directory, gitignored.
+  One range request covers the whole data set; later runs reuse the cache.
 
-## Next steps
+## What I would do next
 
-1. Add duplicate detection and anomaly ordering.
-2. Implement the Frankfurter range request with a local cache.
-3. Implement FIFO and per-ticker aggregation.
-4. Write the three CSV files with the required rounding.
-5. Add FIFO tests, run on `data/`, inspect `output/`.
-6. Update README/NOTES and commit the generated outputs.
+1. Add a property-based test for FIFO invariants and golden-file tests for the
+   three outputs.
+2. Make broker file names and column layouts configurable instead of hardcoded.
+3. Add retries and a clearer diagnostic when Frankfurter is unavailable and the
+   cache is empty.
+4. Stream large inputs instead of loading every file into memory.
+5. Add a `--no-fx-cache` flag and a small summary printed to stderr.

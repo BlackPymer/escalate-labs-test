@@ -4,6 +4,6 @@ Python 3.11+.
 
     python -m ledger --input data/ --out output/
 
-Tests: `python -m pytest`
+Tests: `pip install -e ".[dev]"` then `python -m pytest`
 
-Data assumptions and remaining work: [NOTES.md](NOTES.md).
+Notes: [NOTES.md](NOTES.md).

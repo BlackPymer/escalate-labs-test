@@ -30,6 +30,6 @@ never touch the network; the CLI is the only place that reports progress.
 - FIFO is the only stateful step; `sell_exceeds_holdings` is emitted there.
 - Duplicate detection keeps the first row in processing order (A, B, C) and
   compares parsed values plus `abs(dt) <= 1s`.
-- Reason precedence (draft): `unparseable_number`, `bad_date`,
+- Reason precedence (implemented): `unparseable_number`, `bad_date`,
   `missing_ticker`, `bad_side`, `unknown_currency`,
   `non_positive_quantity`, `non_positive_price`, then `duplicate`.
