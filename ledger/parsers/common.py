@@ -138,6 +138,7 @@ def build_trade(
         price=price,
         currency=currency,
         fee=fee if fee is not None else Decimal("0"),
+        raw=raw,
     )
 
 

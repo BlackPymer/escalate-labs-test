@@ -6,6 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from .fx import FxError
 from .pipeline import run
 
 
@@ -23,9 +24,9 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         run(args.input, args.out)
-    except NotImplementedError as exc:
+    except (OSError, FxError) as exc:
         print(f"ledger: {exc}", file=sys.stderr)
-        return 2
+        return 1
     return 0
 
 

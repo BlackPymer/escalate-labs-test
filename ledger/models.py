@@ -38,6 +38,7 @@ class Trade:
     fee: Decimal = Decimal("0")
     fx_rate: Decimal | None = None
     fx_date: date | None = None
+    raw: str = ""
 
     @property
     def trade_id(self) -> str:
